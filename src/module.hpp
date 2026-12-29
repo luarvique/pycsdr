@@ -22,4 +22,7 @@ struct Module: Sink, Source {
     }
 };
 
+// stops and deletes the module's AsyncRunner (shared with exec.cpp)
+void stopRunner(Module* self);
+
 extern PyType_Spec ModuleSpec;

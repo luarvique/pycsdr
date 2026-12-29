@@ -3,7 +3,7 @@
 #include "buffer.hpp"
 #include <csdr/ringbuffer.hpp>
 
-static void stopRunner(Module* self) {
+void stopRunner(Module* self) {
     Csdr::AsyncRunner* old;
     {
         std::lock_guard<std::mutex> lock(self->runnerMutex);

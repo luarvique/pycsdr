@@ -136,7 +136,22 @@ static PyObject* ExecModule_setArgs(ExecModule* self, PyObject* args, PyObject* 
     Py_RETURN_NONE;
 }
 
+static PyObject* ExecModule_stop(ExecModule* self) {
+    // stop the processing thread first, then terminate the child process
+    stopRunner(self);
+    auto* execModule = dynamic_cast<Csdr::UntypedExecModule*>(self->module);
+    if (execModule != nullptr) {
+        Py_BEGIN_ALLOW_THREADS
+        execModule->terminate();
+        Py_END_ALLOW_THREADS
+    }
+    Py_RETURN_NONE;
+}
+
 static PyMethodDef ExecModule_methods[] = {
+    {"stop", (PyCFunction) ExecModule_stop, METH_NOARGS,
+     "stop module processing and terminate the child process"
+    },
     {"reload", (PyCFunction) ExecModule_reload, METH_NOARGS,
      "sends a SIGHUP to the child process. check if this feature is available on the program in use."
     },
